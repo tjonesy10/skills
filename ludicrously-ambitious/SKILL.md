@@ -28,11 +28,19 @@ What the self-application found:
 - For each approach, use the crew method from maximally-ambitious: specialists' methods and instruments, plus a red team role.
 - Run the deeper-not-bigger prompt on each one:
   > I want a deeper version of this task, not a bigger one. Before rewriting it: (1) say what a top professional in this field would do here that I'm not asking for; (2) name the rawest material they would start from instead of what has already been digested for me; (3) name the specific methods and tools they would use; (4) say what, other than you or me, would show the result is right. Then rewrite my prompt to ask for exactly that.
-- **Forecast each approach.** Give its probability of reaching floor, moonshot, and ludicrous, with reasons. Record the forecasts so they can be scored against what happens.
+- **Forecast each approach.** Give its probability of reaching floor, moonshot, and ludicrous, with reasons.
+- **Save the forecasts to a dated file**, such as `forecasts-YYYY-MM-DD.md`, next to the work. Include the baseline, the targets, the probabilities, and the date to score them, so they can be checked against what happens.
 - Run a **pre-mortem** (it failed, so why?) and a **pre-parade** (it succeeded 100x, so what breaks first: capacity, approvals, cost, or attention?). Design for both.
 
 ## 3. Run a tournament
+- **Always run at least one real pilot**, even a small one, before you deliver. A plan with no measured pilot isn't finished.
 - Run several approaches at once as cheap, small pilots, using subagents, parallel threads, or arenas. Give each the same outside judge: a test, metric, benchmark, held-out data, or real user signal. Never let the model grade itself.
+- **When the real system can't run here** (no engine, license, or access), do all three of these:
+  1. Build a mirror of the logic in Python.
+  2. Check the mirror against at least two independent sources, such as a library and plain math. Cross-checking catches bugs in the checker too.
+  3. Hand the user a short paste-in checklist with exact expected numbers and spot values.
+
+  Say plainly that the real system was untested.
 - **Shorten the cycle.** The team that learns fastest wins, so measure time per attempt and cut it like an F1 pit crew. Build the harness, data access, and checks before scaling effort.
 - **Search, then go deep.** Prune losers early, combine the strongest parts of the survivors, and add effort to the winners. Repeat until a winner is found or the limits are reached.
 - **Produce new knowledge.** Reproduce the past with a simulation or model, find a signal nobody has, and prove it predicts on held-out data.
@@ -47,12 +55,13 @@ What the self-application found:
 ## 5. Deliver
 Keep the report short, with these parts:
 1. **Intent and limit:** the real goal, the theoretical limit, and the cost-to-limit ratio.
-2. **Targets:** floor, moonshot, and ludicrous, each with its forecast probability.
+2. **Targets:** floor, moonshot, and ludicrous, each with its forecast probability and the forecast file's path.
 3. **Portfolio:** the approaches, each with its crew methods, outside judge, and kill criterion.
-4. **Tournament results** (if run): winners, losers, what was learned, and the next raised target.
-5. **What's needed:** access, data, budget, and approvals, with which are missing.
-6. **Today's first move:** the cheapest pilot they can start now.
-7. **Proposed self-upgrades:** edits to this skill and to their setup, waiting on their yes.
+4. **Tournament results:** the pilot that ran, the winners and losers, what was learned, and the next raised target.
+5. **Where it's not better:** always include the cases where the idea loses to, or only ties, the plain or existing way, and say why.
+6. **What's needed:** access, data, budget, and approvals, with which are missing.
+7. **Today's first move:** the cheapest pilot they can start now.
+8. **Proposed self-upgrades:** edits to this skill and to their setup, waiting on their yes.
 
 ## Guardrails
 Ambition raises the target, never the risk the user accepts. Keep their constraints on approvals, privacy, safety, legality, budget, and any pauses on scheduled work. Confirm before anything that sends, spends, deletes, deploys, schedules, or contacts people. Run pilots cheap and reversible first. Report honest measurements: a missed ludicrous target with a clean score beats an inflated success, because the forecasting and compounding steps depend on true numbers.
