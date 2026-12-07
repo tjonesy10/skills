@@ -19,7 +19,7 @@ What the self-application found:
 ## 1. Find the limit (first principles)
 1. Ask "and then what?" until you reach the user's real goal. Write the commander's intent as the end state and why it matters.
 2. Strip the goal to its physics. Ask what the true limits are: time, energy, information, money, attention, or law.
-3. **Compare cost to the limit.** Divide current cost or time by the theoretical minimum. A big ratio is a big opportunity.
+3. **Compare cost to the limit.** Measure the floor with real tools before you forecast. Time the parts that can't be removed, such as one round trip, one write, or framework overhead, rather than guessing them. Then divide current cost or time by that measured floor. A big ratio is a big opportunity. A small one tells you early which targets can't be reached.
 4. Set three targets: **floor** (2x, near certain), **moonshot** (10x), and **ludicrous** (near the limit). All three are real, measured targets.
 5. **Write the future press release first.** Draft the announcement of the ludicrous version as if it had shipped, including its FAQ. Whatever it would claim becomes the spec.
 
@@ -28,20 +28,22 @@ What the self-application found:
 - For each approach, use the crew method from maximally-ambitious: specialists' methods and instruments, plus a red team role.
 - Run the deeper-not-bigger prompt on each one:
   > I want a deeper version of this task, not a bigger one. Before rewriting it: (1) say what a top professional in this field would do here that I'm not asking for; (2) name the rawest material they would start from instead of what has already been digested for me; (3) name the specific methods and tools they would use; (4) say what, other than you or me, would show the result is right. Then rewrite my prompt to ask for exactly that.
-- **Forecast each approach.** Give its probability of reaching floor, moonshot, and ludicrous, with reasons.
+- **Forecast each approach.** Give its probability of reaching floor, moonshot, and ludicrous, with reasons. When steps stack, forecast each one given the steps before it, because earlier fixes take away later fixes' gains.
 - **Save the forecasts to a dated file**, such as `forecasts-YYYY-MM-DD.md`, next to the work. Include the baseline, the targets, the probabilities, and the date to score them, so they can be checked against what happens.
 - Run a **pre-mortem** (it failed, so why?) and a **pre-parade** (it succeeded 100x, so what breaks first: capacity, approvals, cost, or attention?). Design for both.
 
 ## 3. Run a tournament
 - **Always run at least one real pilot**, even a small one, before you deliver. A plan with no measured pilot isn't finished.
 - Run several approaches at once as cheap, small pilots, using subagents, parallel threads, or arenas. Give each the same outside judge: a test, metric, benchmark, held-out data, or real user signal. Never let the model grade itself.
+- **Prove the judge catches cheating.** Send at least one deliberate cheat through it, such as a cache keyed to the test inputs or a smaller dataset, and show that the judge rejects it.
+- **Use two input mixes.** Report the headline result on two independent input mixes, and say which one matches real use. If they disagree, report both.
 - **When the real system can't run here** (no engine, license, or access), do all three of these:
   1. Build a mirror of the logic in Python.
   2. Check the mirror against at least two independent sources, such as a library and plain math. Cross-checking catches bugs in the checker too.
   3. Hand the user a short paste-in checklist with exact expected numbers and spot values.
 
   Say plainly that the real system was untested.
-- **Shorten the cycle.** The team that learns fastest wins, so measure time per attempt and cut it like an F1 pit crew. Build the harness, data access, and checks before scaling effort.
+- **Shorten the cycle.** The team that learns fastest wins, so measure the time for each try-and-measure round, record it in the forecast file, and cut it like an F1 pit crew. Build the harness, data access, and checks before scaling effort.
 - **Search, then go deep.** Prune losers early, combine the strongest parts of the survivors, and add effort to the winners. Repeat until a winner is found or the limits are reached.
 - **Produce new knowledge.** Reproduce the past with a simulation or model, find a signal nobody has, and prove it predicts on held-out data.
 - Starting from raw material and real instruments is the default for every approach.
